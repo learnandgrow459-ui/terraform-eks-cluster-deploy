@@ -4,14 +4,14 @@ module "eks" {
 
     name = local.name
     endpoint_public_access = true
-    vpc_id = module.vpc.vpd_id
+    vpc_id = module.vpc.vpc_id
 
     subnet_ids = module.vpc.private_subnets
-    control_plane_subnet_ids = modules.vpc.intra_subnets
+    control_plane_subnet_ids = module.vpc.intra_subnets
 
 
     addons = {
-      core_dns = {
+      coredns = {
         most_recent = true
       }
       kube-proxy = {
@@ -19,23 +19,20 @@ module "eks" {
       }
       vpc-cni = {
         most_recent = true
+        before_compute = true
     }
     }
-###
-    eks_managed_node_group_defaults = {
-        ami_type = "AL2_x86_64"
-        instance_types = ["m5.large"]
-        attach_cluster_primary_security_group = true
-    }
-###
+
     eks_managed_node_groups = {
         cluster-wg = {
+        ami_type = "AL2023_x86_64_STANDARD"
         min_size = 1
         max_size = 2
         desired_size = 1
 
         instance_types = ["t2.medium"]
         capacity_type = "SPOT"
+        attach_cluster_primary_security_group = true
         tags = {
             ExtraTag = "helloworld"
         }

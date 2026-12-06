@@ -1,6 +1,6 @@
 module "vpc" {
     source = "terraform-aws-modules/vpc/aws"
-    version = "~> 4.0"
+    version = "~> 6.0"
     name = local.name
     cidr = local.vpc_cidr
     azs = local.azs
@@ -15,7 +15,7 @@ module "vpc" {
       
     }
     private_subnet_tags = {
-        "kubernetes.io/role/internal_lb" = 1
+        "kubernetes.io/role/internal-elb" = 1
     }
 
 
