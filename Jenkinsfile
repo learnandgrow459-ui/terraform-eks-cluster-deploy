@@ -12,9 +12,9 @@ pipeline{
         {
             steps{
                 script{
-                    dir('terraform'){
-                        sh 'terraform init'
-                    }
+                
+                sh 'terraform init'
+                    
                 }
             }
         }
@@ -22,9 +22,9 @@ pipeline{
         {
             steps{
                 script {
-                    dir('terraform'){
-                     sh 'terraform plan'
-                    }
+                    
+                    sh 'terraform plan'
+                    
                     input ( message: "Approve?" , ok:"proceed")
                     }  
                 }
@@ -33,9 +33,9 @@ pipeline{
         stage ('Create/Destroy EKS Cluster'){
             steps{
                 script{
-                    dir('terraform'){
-                        sh 'terraform $action --auto-approve'
-                    }
+                    
+                  sh 'terraform $action --auto-approve'
+                    
                 }
             }
 
